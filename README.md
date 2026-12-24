@@ -24,14 +24,26 @@ When a slot has many compatible parts — especially with weapon/content mods �
 
 ## Installation
 
-1. Drop `maschine-WeaponBuilderSearch.dll` into `BepInEx/plugins/`
+1. Extract `maschine-WeaponBuilderSearch.zip` into your SPT folder
 2. Start the game
 
 **Client-side only** — no server install required.
 
 ## Requirements
 
-- SPT with BepInEx
+- SPT 5.0
+
+The game runs on IL2CPP in SPT 5.0, so this version does not load on SPT 4.x. 2.0.0 is the last version for SPT 4.1.
+
+## Building
+
+Needs the .NET 10 SDK and an SPT 5.0 install that has been started once, so that BepInEx has generated `BepInEx/interop`.
+
+```
+dotnet build -c Release -p:TarkovDir="<SPT folder with EscapeFromTarkov.exe>"
+```
+
+Every build packs `maschine-WeaponBuilderSearch.zip` next to the project file. Add `-p:DeployToGame=true` to also copy the mod into the SPT folder. Without `TarkovDir`, an `SPT 5` folder two levels up is used.
 
 ## Changelog
 

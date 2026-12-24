@@ -1,5 +1,5 @@
 using EFT.UI.WeaponModding;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Reflection;
 using WeaponBuilderSearch.UI;
 

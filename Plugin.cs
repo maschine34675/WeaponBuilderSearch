@@ -1,6 +1,7 @@
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 using WeaponBuilderSearch.Patches;
 
 namespace WeaponBuilderSearch
@@ -12,20 +13,21 @@ namespace WeaponBuilderSearch
     }
 
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
-    public class Plugin : BaseUnityPlugin
+    [BepInDependency("com.sptushonka.core")]
+    public class Plugin : BasePlugin
     {
         public const string PluginGuid = "com.maschine.WeaponBuilderSearch";
         public const string PluginName = "maschine-WeaponBuilderSearch";
-        public const string PluginVersion = "2.0.0";
+        public const string PluginVersion = "3.0.0";
 
-        public static ManualLogSource Log;
+        public static new ManualLogSource Log;
         public static ConfigEntry<bool> Enabled;
         public static ConfigEntry<int> MinItemsForSearch;
         public static ConfigEntry<SearchBarPosition> BarPosition;
 
-        private void Awake()
+        public override void Load()
         {
-            Log = Logger;
+            Log = base.Log;
 
             Enabled = Config.Bind("General", "Enabled", true,
                 "Enable attachment search in the weapon builder dropdown.");

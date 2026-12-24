@@ -1,5 +1,7 @@
 using EFT.UI.DragAndDrop;
 using EFT.UI.WeaponModding;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -7,12 +9,16 @@ using UnityEngine.UI;
 
 namespace WeaponBuilderSearch.UI
 {
-    internal sealed class AttachmentSearchController : MonoBehaviour
+    public sealed class AttachmentSearchController : MonoBehaviour
     {
         private readonly List<ItemView> _itemViews = new List<ItemView>();
         private TMP_InputField _searchField;
         private GameObject _searchRoot;
         private DropDownMenu _menu;
+
+        public AttachmentSearchController(IntPtr pointer) : base(pointer)
+        {
+        }
 
         public void OnMenuOpened(DropDownMenu menu)
         {
@@ -106,7 +112,7 @@ namespace WeaponBuilderSearch.UI
             _searchField.textComponent = inputText;
             _searchField.placeholder = placeholderText;
             _searchField.lineType = TMP_InputField.LineType.SingleLine;
-            _searchField.onValueChanged.AddListener(ApplyFilter);
+            _searchField.onValueChanged.AddListener(new Action<string>(ApplyFilter));
         }
 
         private void UpdateSearchFieldLayout(DropDownMenu menu)
@@ -146,7 +152,8 @@ namespace WeaponBuilderSearch.UI
             if (items == null)
                 return adjust;
 
-            var corners = new Vector3[4];
+            // Has to be an IL2CPP array. A C# array gets copied for the call and would stay all zeros.
+            var corners = new Il2CppStructArray<Vector3>(4);
             items.GetWorldCorners(corners);
             return menu.InverseTransformPoint(corners[0]).x + adjust;
         }
