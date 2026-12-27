@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+#if SPT50
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
+#endif
 
 namespace WeaponBuilderSearch.UI
 {
@@ -14,6 +17,12 @@ namespace WeaponBuilderSearch.UI
         private GameObject _searchRoot;
         private DropDownMenu _menu;
 
+#if SPT50
+        public AttachmentSearchController(System.IntPtr pointer) : base(pointer)
+        {
+        }
+
+#endif
         public void OnMenuOpened(DropDownMenu menu)
         {
             _menu = menu;
@@ -146,7 +155,11 @@ namespace WeaponBuilderSearch.UI
             if (items == null)
                 return adjust;
 
+#if SPT50
+            var corners = new Il2CppStructArray<Vector3>(4);
+#else
             var corners = new Vector3[4];
+#endif
             items.GetWorldCorners(corners);
             return menu.InverseTransformPoint(corners[0]).x + adjust;
         }

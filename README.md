@@ -14,13 +14,13 @@ When a slot has many compatible parts â€” especially with weapon/content mods â€
 
 ## Configuration
 
-`BepInEx/config/com.maschine.weaponbuildersearch.cfg`
+Press F12 in the game, or edit `BepInEx/config/com.maschine.WeaponBuilderSearch.cfg`.
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| `Enabled` | `true` | Enable or disable the mod |
-| `MinItemsForSearch` | `6` | Minimum number of attachments before the search field appears |
-| `SearchBarPosition` | `BelowAttachments` | Where the search bar is placed relative to the attachment list (`BelowAttachments` or `AboveAttachments`) |
+| Setting | Key in the file | Default | Description |
+|---------|-----------------|---------|-------------|
+| Enable Attachment Search | `Enabled` | `true` | Enable or disable the mod. Takes effect after a game restart |
+| Minimum Attachments For Search | `MinItemsForSearch` | `6` | Minimum number of attachments before the search field appears |
+| Search Field Position | `SearchBarPosition` | `BelowAttachments` | Where the search field is placed relative to the attachment list (`BelowAttachments` or `AboveAttachments`) |
 
 ## Installation
 
@@ -32,6 +32,13 @@ When a slot has many compatible parts â€” especially with weapon/content mods â€
 ## Requirements
 
 - SPT with BepInEx
+
+## SPT version
+
+Version 3.0.0 is for SPT 5.0 and does not run on older versions. For SPT 4.1 use version 2.0.0,
+for SPT 4.0 version 1.1.0. Settings and the config file are the same as in 2.0.0.
+
+The source still builds for SPT 4.1 too; only the SPT 5.0 build is released.
 
 ## Changelog
 

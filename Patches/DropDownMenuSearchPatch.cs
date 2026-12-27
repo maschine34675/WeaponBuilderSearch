@@ -1,5 +1,9 @@
 using EFT.UI.WeaponModding;
+#if SPT50
+using SPTushonka.Reflection.Patching;
+#else
 using SPT.Reflection.Patching;
+#endif
 using System.Reflection;
 using WeaponBuilderSearch.UI;
 
